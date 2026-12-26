@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chai &amp; Crumb Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#14493b;--milk:#f3f7f4;--ink:#14211d;--chai:#f2b544;--line:#c5d5cd}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--milk);color:var(--ink);line-height:1.6}
+a{color:inherit}
+nav{position:sticky;top:0;background:var(--leaf);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 6vw;z-index:2}
+nav a{text-decoration:none;margin-right:14px}
+section{padding:64px 6vw}
+h1{font-size:clamp(2.8rem,9vw,6.5rem);line-height:1}
+h2{font-size:2rem;margin-bottom:20px}
+.hero{background:var(--leaf);color:#fff}
+.hero p{max-width:34ch;font-size:1.2rem;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--chai);color:var(--ink);border:0;border-radius:40px;padding:12px 24px;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
+.alt{background:transparent;border:2px solid currentColor;color:inherit}
+.tabs button{background:none;border:1px solid var(--leaf);color:var(--leaf);border-radius:30px;padding:8px 18px;margin:0 6px 8px 0;font:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--leaf);color:#fff}
+ul{list-style:none;padding:0;max-width:640px}
+li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:14px 0}
+li[hidden]{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:36px}
+#about{background:#dcebe3}
+input,textarea{width:100%;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+iframe{width:100%;height:260px;border:0;border-radius:12px;margin-top:16px}
+.wa{position:fixed;right:16px;bottom:16px;box-shadow:0 4px 14px #0004;margin:0}
+footer{background:var(--ink);color:#fff;padding:24px 6vw 90px}
+
+:root{color-scheme:light;--card:#fff;--accent:#14493b;--about:#dcebe3}
+:root[data-theme=dark]{color-scheme:dark;--milk:#0f1a16;--ink:#e8f1ec;--card:#182822;--accent:#8fd6bb;--about:#14241e;--line:#2f473d;--leaf:#0b3328}
+.btn{color:#14211d;transition:transform .15s}.btn:hover{transform:translateY(-2px)}.btn.alt{color:inherit}
+.hero{background:radial-gradient(circle at 85% 30%,#2b7a62,var(--leaf) 60%);min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#about{background:var(--about)}
+.tabs button{border-color:var(--accent);color:var(--accent)}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--milk)}
+ul{max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:16px}
+li{flex-wrap:wrap;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 16px 14px;overflow:hidden}
+li img{width:calc(100% + 32px);margin:0 -16px;aspect-ratio:4/3;object-fit:cover}
+input,textarea{background:var(--card);color:var(--ink)}
+footer{background:#08100d}
+#theme{background:none;color:#fff;border:1px solid #fff8;border-radius:30px;padding:2px 14px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<nav><strong>Chai &amp; Crumb</strong><div><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" type="button"></button></div></nav>
+
+<section class="hero" id="home">
+  <h1>Hot chai.<br>Fresh bakes.</h1>
+  <p>A neighbourhood café for slow mornings and evening catch-ups.</p>
+  <a class="btn" href="#menu">See the menu</a>
+  <a class="btn alt" data-call>Call us</a>
+</section>
+
+<section id="menu">
+  <h2>Menu</h2>
+  <div class="tabs">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="drink" aria-pressed="false">Drinks</button>
+    <button data-f="food" aria-pressed="false">Food</button>
+  </div>
+  <ul>
+    <li data-c="drink"><span>Masala chai</span><b>₹30</b></li>
+    <li data-c="drink"><span>Filter coffee</span><b>₹50</b></li>
+    <li data-c="drink"><span>Cold coffee</span><b>₹110</b></li>
+    <li data-c="food"><span>Osmania biscuits (6)</span><b>₹60</b></li>
+    <li data-c="food"><span>Veg puff</span><b>₹40</b></li>
+    <li data-c="food"><span>Grilled sandwich</span><b>₹120</b></li>
+  </ul>
+</section>
+
+<section id="about" class="two">
+  <div><h2>About us</h2><p>Chai &amp; Crumb is a small café serving freshly brewed chai, coffee and snacks. Students, office-goers and families drop in for quick bites and long conversations.</p></div>
+  <div><h2>Opening hours</h2><p>Monday to Sunday<br>7:00 am to 10:00 pm</p><p>Dine-in and takeaway. UPI, cards and cash accepted.</p></div>
+</section>
+
+<section id="contact" class="two">
+  <div>
+    <h2>Find us</h2>
+    <p id="addr"></p>
+    <p><strong>Chai &amp; Crumb</strong><br>WhatsApp and calls: +91 07394 12345</p>
+    <a class="btn" id="dir" target="_blank" rel="noopener">Get directions</a>
+    <div id="mapbox" style="margin-top:16px;padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:12px;background:var(--card)">📍 <strong>Chai &amp; Crumb</strong><br><span id="mapaddr"></span></div>
+  </div>
+  <form id="form">
+    <h2>Send a message</h2>
+    <input id="name" placeholder="Your name" aria-label="Your name" required>
+    <textarea id="msg" rows="4" placeholder="Table booking, bulk order, question" aria-label="Message" required></textarea>
+    <button class="btn">Send on WhatsApp</button>
+  </form>
+</section>
+
+<footer>© 2026 Chai &amp; Crumb Café.</footer>
+<a class="btn wa" id="wa" target="_blank" rel="noopener">WhatsApp us</a>
+
+<script>
+// EDIT THESE for the real business
+const PHONE = "910739412345";   // sample number: replace with the owner's
+const ADDRESS = "Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033";
+
+const q = encodeURIComponent(ADDRESS);
+const waLink = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+document.getElementById("addr").textContent = ADDRESS;
+document.getElementById("dir").href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+document.getElementById("mapaddr").textContent = ADDRESS;
+// The embedded map loads on GitHub Pages, localhost or a local file; other previews block it
+if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname.endsWith(".github.io")) {
+  const map = document.createElement("iframe");
+  map.title = "Map to the café";
+  map.src = `https://www.google.com/maps?q=${q}&output=embed`;
+  document.getElementById("mapbox").replaceWith(map);
+}
+document.getElementById("wa").href = waLink("Hi, I have a question.");
+document.querySelector("[data-call]").href = "tel:+" + PHONE;
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("li[data-c]").forEach(li => li.hidden = b.dataset.f !== "all" && li.dataset.c !== b.dataset.f);
+});
+
+document.getElementById("form").onsubmit = e => {
+  e.preventDefault();
+  window.open(waLink(`Hi, I'm ${document.getElementById("name").value}. ${document.getElementById("msg").value}`), "_blank");
+};
+
+// Menu pictures. To use a real photo, replace the value with a file path, e.g. "images/chai.jpg"
+const svg = (bg, art) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><rect width="200" height="150" fill="${bg}"/>${art}</svg>`);
+const steam = '<path d="M85 45q-10-12 0-25M110 45q-10-12 0-25" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>';
+const cup = c => `<path d="M60 58h80l-10 70H70z" fill="#fff"/><path d="M65 68h70l-2 14H67z" fill="${c}"/>`;
+const pictures = [
+  svg("#e9a94f", steam + cup("#a9622c")),
+  svg("#8a5a44", steam + '<path d="M65 62h70v35a35 35 0 0 1-70 0z" fill="#d8dde0"/><ellipse cx="100" cy="64" rx="33" ry="8" fill="#4a2a18"/><ellipse cx="100" cy="134" rx="55" ry="8" fill="#d8dde0"/>'),
+  svg("#7fb7a4", '<path d="M108 60l18-45" stroke="#d9534f" stroke-width="7"/>' + cup("#6b3f27") + '<path d="M65 68h70l-7 55H72z" fill="#b98560"/>'),
+  svg("#3f7d68", [[70,60],[130,60],[100,100]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="30" fill="#e8b96a" stroke="#c58b3c" stroke-width="6" stroke-dasharray="6 4"/>`).join("")),
+  svg("#c8553d", '<path d="M40 110Q100-10 160 110z" fill="#e9a94f"/><path d="M55 105Q100 20 145 105M70 105Q100 50 130 105" stroke="#b9742a" stroke-width="4" fill="none"/>'),
+  svg("#5b8c5a", '<path d="M40 115V35l120 80z" fill="#f2d29b" stroke="#a96a2c" stroke-width="8" stroke-linejoin="round"/><path d="M45 105h100" stroke="#6fbf4a" stroke-width="7"/><path d="M45 92h80" stroke="#e0483a" stroke-width="7"/>')
+];
+document.querySelectorAll("li[data-c]").forEach((li, i) => {
+  const img = new Image();
+  img.src = pictures[i];
+  img.alt = li.querySelector("span").textContent;
+  li.prepend(img);
+});
+
+const root = document.documentElement, themeBtn = document.getElementById("theme");
+const setTheme = t => { root.dataset.theme = t; themeBtn.textContent = t === "dark" ? "Light mode" : "Dark mode"; };
+let saved;
+try { saved = localStorage.getItem("theme"); } catch (e) {}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeBtn.onclick = () => {
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+};
+
+// Real photos from Wikipedia / Wikimedia Commons. The illustration stays if a photo cannot load.
+const pages = ["Masala chai", "Indian filter coffee", "Iced coffee", "Osmania biscuit", "Curry puff", "Sandwich"];
+const files = ["masala-chai", "filter-coffee", "cold-coffee", "osmania-biscuits", "veg-puff", "sandwich"];
+document.querySelectorAll("li[data-c] img").forEach(async (img, i) => {
+  // Your own photo in the images folder comes first
+  const own = "images/" + files[i] + ".jpg";
+  const found = await new Promise(done => {
+    const test = new Image();
+    test.onload = () => done(true);
+    test.onerror = () => done(false);
+    test.src = own;
+  });
+  if (found) { img.src = own; return; }
+  try {
+    const data = await (await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(pages[i]))).json();
+    const photo = new Image();
+    photo.onload = () => {
+      img.src = photo.src;
+      const credit = document.createElement("a");
+      credit.href = data.content_urls.desktop.page;
+      credit.target = "_blank";
+      credit.rel = "noopener";
+      credit.textContent = "Photo source";
+      credit.style.cssText = "width:100%;font-size:.75rem;opacity:.7";
+      img.parentElement.append(credit);
+    };
+    photo.src = data.thumbnail.source;
+  } catch (e) {}
+});
+</script>
+</body>
+</html>
